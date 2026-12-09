@@ -17,7 +17,8 @@ A calculator app for Android, written in Kotlin. It has a basic and scientific m
 3. To change the PIN, type the existing PIN and hold `=` for 3 seconds, now enter a new PIN tap on `=`.
 4. A wrong PIN does nothing.
 5. Forgot your PIN? Type `0000` and hold `=` for 3 seconds. The calculator will prompt "Press = again to reset PIN (erases existing files)" — tap `=` again to confirm. This wipes the PIN and every file in the vault, then you set a new PIN as in step 1.
-6. Unhide restores a file to the folder it was originally added from, not a generic folder.
+6. A recovery code also works: type it and press `=` to open the vault, or hold `=` on it to choose a new password without erasing files. `0000` is still the only code that wipes the vault.
+7. Unhide restores a file to the folder it was originally added from, not a generic folder.
 
 ## Video player
 
@@ -45,12 +46,12 @@ The vault's video player is drawn to match Nosved Player and runs on libmpv (`ap
 
 The `+` button offers **Folder**, **Hide app**, **Text** and **Upload**. **Text** asks for a title, creates a `.txt` note in the current folder (encrypted when "encrypt by default" is on) and opens the text editor.
 
-Inside the **Apps** folder the `+` button is hidden, its three-dot and long-press menus are removed, and files cannot be moved into it: hidden apps are added with the folder's own **Hide app** tile. The same folder has an **Engine settings** row with the hidden-app engine's (BlackBox) own switches: Hide root, Gaming mode, Allow screenshots, Use VPN network and Background service; a change applies the next time a hidden app starts.
+Inside the **Apps** folder the `+` button is hidden, its three-dot and long-press menus are removed, and files cannot be moved into it: hidden apps are added with the folder's own **Hide app** tile. That tile opens **Choose an app to hide**, which has a **⋮** menu at the top right with **Add APK file**: pick an APK and it is installed into the hidden space (the parallel engine), not onto the phone. The same folder has an **Engine settings** row with the hidden-app engine's (BlackBox) own switches: Hide root, Gaming mode, Allow screenshots, Use VPN network and Background service; a change applies the next time a hidden app starts.
 
 ## Downloads and source
 
-- **mpv build (3.1)** — published as `CalCognito v3.1` (tag `v3.1`), APK asset `app-release.apk`:
-  <https://github.com/AryanKumar1234/CalCognito/releases/tag/v3.1>
+- **mpv build (3.2)** — published as `CalCognito v3.2` (tag `v3.2`), APK asset `app-release.apk`:
+  <https://github.com/AryanKumar1234/CalCognito/releases/tag/v3.2>
 - **ExoPlayer build (2.0, small)** — published as `CalCognito 2.0 - ExoPlayer (small)` (tag `v2.0-exo`), built from `CalculatorApp-v20.zip`.
 
 Source code:

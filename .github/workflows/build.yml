@@ -110,37 +110,32 @@ jobs:
           name: Calculator-release-apk
           path: app/build/outputs/apk/release/*.apk
 
-      # Publishes both APKs as the "CalCognito v3.1" GitHub release. Runs for pushes and manual runs (not pull
-      # requests), so the release always matches the commit that was just built.
-      - name: Publish CalCognito v3.1 release
+      # Publishes both APKs as the "CalCognito v3.2" GitHub release. Runs for pushes and manual runs (not pull
+      # requests), so the release always matches the commit that was just built. The release APK is listed first so
+      # the in-app updater (which takes the first .apk asset) installs the non-debuggable build.
+      - name: Publish CalCognito v3.2 release
         if: github.event_name != 'pull_request'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v3.1
-          name: CalCognito v3.1
+          tag_name: v3.2
+          name: CalCognito v3.2
           # This is the main build, so it always owns the "Latest" badge. Without this the exo workflow (which runs on
           # the same push) could win the badge by creating its release a few seconds later.
           make_latest: true
           body: |
-            CalCognito 3.1 - mpv build
+            CalCognito 3.2 - mpv build
 
-            - New hidden-app engine: the engine is now the one from the vx repository (BlackBox 4.0.4) instead of
-              the older copy the app shipped with. It brings gaming mode, the storage-based clone install path (the
-              original APK is never referenced in place) and the newer GmsCore / host-attach code.
-            - New "Engine settings" row inside the vault's Apps folder, with the engine's own switches ported from
-              BlackBox's settings screen: Hide root, Gaming mode, Allow screenshots (clears FLAG_SECURE inside hidden
-              apps), Use VPN network and Background service. They apply to a hidden app the next time it starts.
-            - Kept from before: microG signature spoofing in the hidden space, so phones without Google Play services
-              can still sign in, and the Google Play services card that sets it up.
-            - Everything from 3.0 is still here: the tabbed player settings sheet (Speed, Gestures, Layout,
-              Appearance, Automation, Info), the Subtitles / Audio / Chapters / Enhance sheets, the Material 3
-              dynamic player theme, the Decoder sheet, vault text notes, and the Apps-folder rules.
+            - Hide app: the "Choose an app to hide" screen has a ⋮ menu at the top right with **Add APK file**.
+              Pick an APK and it is installed into the hidden space (the parallel engine), not onto the phone.
+            - A recovery code opens the vault (type it, press =) and can set a new password without erasing files
+              (hold = on that code). 0000 still wipes the vault.
+            - Everything from 3.1 is still here: BlackBox 4.0.4 hidden-app engine, engine settings, microG when the
+              phone has no Google Play services, and the mpv player.
             - The small ExoPlayer build is still published separately as "CalCognito 2.0 - ExoPlayer (small)"
               (tag `v2.0-exo`, built from `CalculatorApp-v20.zip`).
-            - CI builds the committed `CalculatorApp.zip` again (the workflow unpacks it before running Gradle).
           files: |
-            app/build/outputs/apk/debug/*.apk
             app/build/outputs/apk/release/*.apk
+            app/build/outputs/apk/debug/*.apk
           fail_on_unmatched_files: true
 
       # Last step: publishes the Gradle output as a release when anything above failed, so the error is readable
