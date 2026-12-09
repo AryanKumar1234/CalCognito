@@ -110,9 +110,8 @@ jobs:
           name: Calculator-release-apk
           path: app/build/outputs/apk/release/*.apk
 
-      # Publishes both APKs as the "CalCognito v3.2" GitHub release. Runs for pushes and manual runs (not pull
-      # requests), so the release always matches the commit that was just built. The release APK is listed first so
-      # the in-app updater (which takes the first .apk asset) installs the non-debuggable build.
+      # Only the release APK is attached. The in-app updater takes the first .apk on the release, and a
+      # debuggable build is the wrong one to install on a phone. The debug APK stays as a workflow artifact.
       - name: Publish CalCognito v3.2 release
         if: github.event_name != 'pull_request'
         uses: softprops/action-gh-release@v2
@@ -133,9 +132,7 @@ jobs:
               phone has no Google Play services, and the mpv player.
             - The small ExoPlayer build is still published separately as "CalCognito 2.0 - ExoPlayer (small)"
               (tag `v2.0-exo`, built from `CalculatorApp-v20.zip`).
-          files: |
-            app/build/outputs/apk/release/*.apk
-            app/build/outputs/apk/debug/*.apk
+          files: app/build/outputs/apk/release/*.apk
           fail_on_unmatched_files: true
 
       # Last step: publishes the Gradle output as a release when anything above failed, so the error is readable
